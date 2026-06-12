@@ -1,0 +1,51 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  /* No height/overflow here — each page controls its own */
+}
+
+/* ── Builder page: fixed height, panels scroll independently ── */
+body.page-builder {
+  height: 100vh;
+  overflow: hidden;
+}
+body.page-builder #__next {
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Parser page: normal document scroll ── */
+body.page-parser {
+  height: auto;
+  overflow-y: auto;
+}
+body.page-parser #__next {
+  height: auto;
+  min-height: 100vh;
+  overflow: visible;
+}
+
+/* ── Default (SSR / no class yet): safe fallback ── */
+#__next {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+
+@media print {
+  body { overflow: visible !important; height: auto !important; }
+  #__next { height: auto !important; overflow: visible !important; }
+  .no-print { display: none !important; }
+  .resume-preview { box-shadow: none !important; margin: 0 !important; transform: none !important; }
+}
